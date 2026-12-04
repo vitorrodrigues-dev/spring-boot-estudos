@@ -52,8 +52,13 @@ public class HabitoService {
         habitoRepository.delete(habito);
     }
 
-    public Habito atualizar(Habito habito) {
-        return habitoRepository.save(habito); //Atualiza o habito no banco de dados, o método save é um método do Spring Data JPA que atualiza um objeto no banco de dados.
+    // @Transactional: a busca e a atualização acontecem na mesma transação
+    @Transactional
+    public Habito atualizar(Long id, HabitoRequest request) {
+        // O id vem da URL: se não existir, buscarPorId lança a exceção que vira 404
+        Habito habito = buscarPorId(id);
+        copiarDados(request, habito);
+        return habitoRepository.save(habito);
     }
 
 }

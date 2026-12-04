@@ -56,8 +56,8 @@ public class HabitoController {
 
     @PutMapping("/habitos/{id}")
     @ResponseStatus(HttpStatus.OK) //Retorna o status 200 OK quando o habito é atualizado com sucesso
-    public Habito atualizar(@RequestBody Habito habito) {
-        return habitoService.atualizar(habito);
+    public Habito atualizar(@PathVariable Long id, @Valid @RequestBody HabitoRequest request) { // o id da URL decide qual hábito é alterado
+        return habitoService.atualizar(id, request);
     }
 
 
