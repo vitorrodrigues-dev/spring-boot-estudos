@@ -1,7 +1,6 @@
 package br.com.fiap.habitos.service;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
@@ -26,14 +25,10 @@ public class HabitoService {
         return habitoRepository.findAll(); //Retorna uma lista de todos os habitos cadastrados no banco de dados
     }
 
-    public Habito listarPorId(Long id) {
-        Optional<Habito> habitoOptional = habitoRepository.findById(id); //Retorna um objeto do tipo Optional<Habito> que pode ou não conter um objeto do tipo Habito, o método findById é um método do Spring Data JPA que busca um objeto no banco de dados pelo seu id.
-
-        if(habitoOptional.isPresent()) { //isPresent() verifica se o objeto Optional contém um objeto do tipo Habito, se sim, retorna o objeto do tipo Habito contido no Optional, caso contrário, lança uma exceção.
-            return habitoOptional.get(); //Retorna o objeto do tipo Habito contido no Optional<Habito>
-        } else {
-            throw new RuntimeException("Habito não encontrado");
-        }
+    public Habito buscarPorId(Long id) {
+        // findById devolve Optional: ou o hábito, ou a exceção que o handler converte em 404
+        return habitoRepository.findById(id)
+                .orElseThrow(() -> new HabitoNaoEncontradoException(id));
     }
 
     public void deletar(Long id) {

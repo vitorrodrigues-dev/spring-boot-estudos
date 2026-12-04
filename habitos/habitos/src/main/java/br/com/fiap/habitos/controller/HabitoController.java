@@ -42,9 +42,9 @@ public class HabitoController {
 
     @GetMapping("/habitos/{id}")
     @ResponseStatus (HttpStatus.OK) //Retorna o status 200 OK quando o habito é retornado com sucesso
-    public Habito ListarPorId(@PathVariable Long id) {
-        return habitoService.listarPorId(id);
-    } //@PathVariable indica que o valor do parâmetro id será obtido da URL da requisição, no caso, o valor do id será obtido da URL /habitos/{id}.
+    public Habito buscarPorId(@PathVariable Long id) { // @PathVariable: o id vem da URL
+        return habitoService.buscarPorId(id);
+    }
 
     @DeleteMapping("/habitos/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT) //Retorna o status 204 No Content quando o habito é deletado com sucesso
