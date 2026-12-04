@@ -158,4 +158,4 @@ ALTER TABLE tbl_habitos ADD CONSTRAINT pk_habitos PRIMARY KEY (id);
 
 ## Sobre o processo
 
-Escrevi o código dos controllers, services, repositories e entidades. Usei IA como tutora para entender erros e conceitos (leitura de logs, ORA-01400, injeção de dependência), e não para gerar o código pronto.
+Escrevi a primeira versão do código. Depois usei IA para revisar o projeto e aplicar as correções em passos pequenos (injeção por construtor, 404, validação, PUT pelo id da URL), revisando e testando cada um.
