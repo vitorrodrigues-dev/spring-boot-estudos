@@ -14,7 +14,9 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.com.fiap.habitos.model.Habito;
+import br.com.fiap.habitos.model.HabitoRequest;
 import br.com.fiap.habitos.service.HabitoService;
+import jakarta.validation.Valid;
 
 @RestController //controlado do Spring, fornece metodos de requisição para a aplicação
 @RequestMapping("/api") //Mapeia a URL /api para o controlador
@@ -29,9 +31,9 @@ public class HabitoController {
     }
 
     @PostMapping("/habitos")
-    @ResponseStatus (HttpStatus.CREATED) //Retorna o status 201 Created quando o habito é salvo com sucesso
-    public Habito salvar(@RequestBody Habito habito) {
-        return habitoService.salvar(habito); //Chama o método salvar do serviço, passando o objeto habito recebido na requisição
+    @ResponseStatus(HttpStatus.CREATED) // 201: hábito criado
+    public Habito salvar(@Valid @RequestBody HabitoRequest request) { // @Valid: dados inválidos viram 400 antes de chegar no service
+        return habitoService.salvar(request);
     }
 
     @GetMapping("/habitos")
