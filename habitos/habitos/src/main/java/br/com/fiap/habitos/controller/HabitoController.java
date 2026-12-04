@@ -47,10 +47,10 @@ public class HabitoController {
     }
 
     @DeleteMapping("/habitos/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT) //Retorna o status 204 No Content quando o habito é deletado com sucesso
+    @ResponseStatus(HttpStatus.NO_CONTENT) // 204: excluído com sucesso, sem corpo na resposta
     public void excluir(@PathVariable Long id) {
-        habitoService.deletar(id);
-    } 
+        habitoService.excluir(id);
+    }
 
     @PutMapping("/habitos/{id}")
     @ResponseStatus(HttpStatus.OK) //Retorna o status 200 OK quando o habito é atualizado com sucesso

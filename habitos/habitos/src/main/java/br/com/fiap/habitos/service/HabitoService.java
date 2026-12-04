@@ -3,6 +3,7 @@ package br.com.fiap.habitos.service;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import br.com.fiap.habitos.model.Habito;
 import br.com.fiap.habitos.repository.HabitoRepository;
@@ -31,8 +32,12 @@ public class HabitoService {
                 .orElseThrow(() -> new HabitoNaoEncontradoException(id));
     }
 
-    public void deletar(Long id) {
-        habitoRepository.deleteById(id); //Deleta o habito do banco de dados pelo seu id, o método deleteById é um método do Spring Data JPA que deleta um objeto no banco de dados pelo seu id.
+    // @Transactional: a busca e a exclusão acontecem na mesma transação
+    @Transactional
+    public void excluir(Long id) {
+        // Busca antes para responder 404; o deleteById ignoraria em silêncio um id inexistente
+        Habito habito = buscarPorId(id);
+        habitoRepository.delete(habito);
     }
 
     public Habito atualizar(Habito habito) {
