@@ -2,7 +2,6 @@ package br.com.fiap.habitos.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,9 +21,12 @@ import br.com.fiap.habitos.service.HabitoService;
 
 public class HabitoController {
     
-    @Autowired //traz a classe de serviço para o controlador
+    private final HabitoService habitoService;
 
-    private HabitoService habitoService;
+    // Injeção por construtor: com um único construtor o Spring injeta sem precisar de @Autowired
+    public HabitoController(HabitoService habitoService) {
+        this.habitoService = habitoService;
+    }
 
     @PostMapping("/habitos")
     @ResponseStatus (HttpStatus.CREATED) //Retorna o status 201 Created quando o habito é salvo com sucesso
