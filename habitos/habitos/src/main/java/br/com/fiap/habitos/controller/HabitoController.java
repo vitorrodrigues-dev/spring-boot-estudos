@@ -18,11 +18,10 @@ import br.com.fiap.habitos.model.HabitoRequest;
 import br.com.fiap.habitos.service.HabitoService;
 import jakarta.validation.Valid;
 
-@RestController //controlado do Spring, fornece metodos de requisição para a aplicação
-@RequestMapping("/api") //Mapeia a URL /api para o controlador
-
+@RestController // controller REST: o retorno dos métodos vira JSON no corpo da resposta
+@RequestMapping("/api/habitos") // prefixo comum a todos os endpoints, declarado uma vez só
 public class HabitoController {
-    
+
     private final HabitoService habitoService;
 
     // Injeção por construtor: com um único construtor o Spring injeta sem precisar de @Autowired
@@ -30,35 +29,31 @@ public class HabitoController {
         this.habitoService = habitoService;
     }
 
-    @PostMapping("/habitos")
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED) // 201: hábito criado
     public Habito salvar(@Valid @RequestBody HabitoRequest request) { // @Valid: dados inválidos viram 400 antes de chegar no service
         return habitoService.salvar(request);
     }
 
-    @GetMapping("/habitos")
-    @ResponseStatus(HttpStatus.OK) //Retorna o status 200 OK quando a lista de habitos é retornada com sucesso
+    // Sem @ResponseStatus: 200 OK já é o padrão quando o método retorna normalmente
+    @GetMapping
     public List<Habito> listarTodos() {
         return habitoService.listarTodos();
     }
 
-    @GetMapping("/habitos/{id}")
-    @ResponseStatus (HttpStatus.OK) //Retorna o status 200 OK quando o habito é retornado com sucesso
+    @GetMapping("/{id}")
     public Habito buscarPorId(@PathVariable Long id) { // @PathVariable: o id vem da URL
         return habitoService.buscarPorId(id);
     }
 
-    @DeleteMapping("/habitos/{id}")
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT) // 204: excluído com sucesso, sem corpo na resposta
     public void excluir(@PathVariable Long id) {
         habitoService.excluir(id);
     }
 
-    @PutMapping("/habitos/{id}")
-    @ResponseStatus(HttpStatus.OK) //Retorna o status 200 OK quando o habito é atualizado com sucesso
+    @PutMapping("/{id}")
     public Habito atualizar(@PathVariable Long id, @Valid @RequestBody HabitoRequest request) { // o id da URL decide qual hábito é alterado
         return habitoService.atualizar(id, request);
     }
-
-
 }
